@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { CartPage } from "../pages/CartPage";
+import { CheckoutPage } from "../pages/CheckoutPage";
 test.describe("Sauce Demo checkout", () => {
   test.beforeEach(async ({ page }) => {
     const loginPage = new LoginPage(page);
@@ -12,6 +13,7 @@ test.describe("Sauce Demo checkout", () => {
   test("user can complete a checkout", async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
     const cartPage = new CartPage(page);
+    const checkoutPage = new CheckoutPage(page);
     // Step 2: Add an item to the cart
     await inventoryPage.addBackpackToCart();
     // Step 3: Click the cart icon
@@ -19,16 +21,14 @@ test.describe("Sauce Demo checkout", () => {
     // Step 4: Click Checkout
     await cartPage.goToCheckout();
     // Step 5: Fill out personal details
-    await page.locator('[data-test="firstName"]').fill("text");
-    await page.locator('[data-test="lastName"]').fill("text");
-    await page.locator('[data-test="postalCode"]').fill("text");
+        await checkoutPage.fillDetails("Test", "User", "85140");
 
     // Step 6: Click Continue
-    await page.locator('[data-test="continue"]').click();
+    await checkoutPage.clickContinue();
     // Step 7: Click Finish
-    await page.locator('[data-test="finish"]').click();
+    await checkoutPage.clickFinish();
     // Expected: "Thank you for your order!" is displayed
-    await expect(page.locator('[data-test="complete-header"]')).toHaveText(
+    await expect(checkoutPage.confirmationHeader).toHaveText(
       "Thank you for your order!",
     );
   });
