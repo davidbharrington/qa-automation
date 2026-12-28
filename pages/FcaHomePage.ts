@@ -37,4 +37,7 @@ export class FcaHomePage {
   async goToPhysicalMediaReviews() {
     await this.physicalMediaReviewsLink.click();
   }
+    async goToMenuLink(name: string) {
+    await this.page.getByRole("link", { name }).click();
+  }
 }

@@ -15,32 +15,20 @@ test.describe('Film Collector Archive - navigation', () => {
     // Step 3: Check the Welcome heading appears
     await expect(homePage.welcomeHeading).toBeVisible();
   });
+   // The data table: each line is one menu link
+  const menuLinks = [
+    { link: 'About', url: /#\/about/ },
+    { link: 'Film Reviews', url: /#\/film/ },
+    { link: 'Book Reviews', url: /#\/books/ },
+    { link: 'Physical Media Reviews', url: /#\/physical-media/ },
+  ];
 
-  test('About link goes to the About page', async ({ page }) => {
-    // Step 2: Click About in the menu
-    await homePage.goToAbout();
-    // Step 3: Check the address changed to the About page
-    await expect(page).toHaveURL(/#\/about/);
-  });
+  // The loop: creates one test per line in the table
+  for (const row of menuLinks) {
+    test(`${row.link} link goes to the ${row.link} page`, async ({ page }) => {
+      await homePage.goToMenuLink(row.link);
 
-  test('Film Reviews link goes to the Film Reviews page', async ({ page }) => {
-    // Step 2: Click Film Reviews in the menu
-    await homePage.goToFilmReviews();
-    // Step 3: Check the address changed to the Film Reviews page
-    await expect(page).toHaveURL(/#\/film/);
-  });
-
-  test('Book Reviews link goes to the Book Reviews page', async ({ page }) => {
-    // Step 2: Click Book Reviews in the menu
-    await homePage.goToBookReviews();
-    // Step 3: Check the address changed to the Book Reviews page
-    await expect(page).toHaveURL(/#\/books/);
-  });
-
-  test('Physical Media Reviews link goes to the Physical Media Reviews page', async ({ page }) => {
-    // Step 2: Click Physical Media Reviews in the menu
-    await homePage.goToPhysicalMediaReviews();
-    // Step 3: Check the address changed to the Physical Media Reviews page
-    await expect(page).toHaveURL(/#\/physical-media/);
-  });
+      await expect(page).toHaveURL(row.url);
+    });
+  }
 });
