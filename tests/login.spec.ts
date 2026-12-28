@@ -16,15 +16,21 @@ test.describe('Sauce Demo login', () => {
     await expect(page.getByText('Products')).toBeVisible();
   });
 
-  test('locked-out user sees an error', async () => {
-    await loginPage.login('locked_out_user', 'secret_sauce');
+    // The data table: each line is one scenario
+  const badLogins = [
+    { scenario: 'locked-out user', username: 'locked_out_user', password: 'secret_sauce', error: 'locked out' },
+    { scenario: 'wrong password', username: 'standard_user', password: 'bad_password', error: 'do not match' },
+    { scenario: 'blank username', username: '', password: 'secret_sauce', error: 'Username is required' },
+    { scenario: 'blank password', username: 'standard_user', password: '', error: 'Password is required' },
 
-    await expect(loginPage.errorMessage).toContainText('locked out');
-  });
+  ];
 
-  test('wrong password shows an error', async () => {
-    await loginPage.login('standard_user', 'bad_password');
+  // The loop: creates one test per line in the table
+  for (const row of badLogins) {
+    test(`${row.scenario} shows an error`, async () => {
+      await loginPage.login(row.username, row.password);
 
-    await expect(loginPage.errorMessage).toContainText('do not match');
-  });
+      await expect(loginPage.errorMessage).toContainText(row.error);
+    });
+  }
 });
